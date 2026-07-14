@@ -1,4 +1,4 @@
-# GiGi's New Orleans Student Progress System 🌟
+# GiGi's New Orleans Student Progress System
 
 A lesson-tracking web app for volunteer tutors and teachers on one local network — built for GiGi's Playhouse New Orleans. Tutors log in from any device on the WiFi, build per-student lesson plans tagged with concepts, and score each session 1–5 per concept. The app adapts the plan automatically and gives admins a live dashboard of every student's progression.
 
