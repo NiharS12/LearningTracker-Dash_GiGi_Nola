@@ -84,6 +84,10 @@ Everything lives in `tracker.db` (SQLite, WAL mode) next to `server.js` — acco
 sqlite3 tracker.db ".backup 'backups/tracker-$(date +%F).db'"
 ```
 
+## Database schema
+
+See **[SCHEMA.md](SCHEMA.md)** for the full data model: an entity-relationship diagram, the DDL, and the design decisions behind it (derived mastery, append-only scoring history, soft-deleted users, transactional progression).
+
 ## Tech stack
 
 - **Backend:** Node.js + Express (single process), `better-sqlite3`, `express-session` (SQLite-backed store), `bcryptjs` for password hashing
