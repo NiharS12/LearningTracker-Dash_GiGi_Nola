@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Students · GiGi's New Orleans Student Progress System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="dashboard">
+  <header class="app-header">
+    <a class="app-brand" href="/">🌟 GiGi's New Orleans Student Progress System</a>
+    <div class="header-user">
+      <span id="teacher-name" class="teacher-name"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-small">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title-row">
+      <h1>My Students</h1>
+      <button id="show-add-student" class="btn btn-primary">+ Add Student</button>
+    </div>
+
+    <section id="add-student-panel" class="panel tinted" hidden>
+      <h2>Add a Student</h2>
+      <form id="add-student-form">
+        <label for="student-name">Name <span class="req">*</span></label>
+        <input id="student-name" type="text" required placeholder="e.g., Maya Patel">
+
+        <label>Subject <span class="req">*</span></label>
+        <div class="subject-toggle" role="radiogroup" aria-label="Subject">
+          <button type="button" class="subject-btn subject-math" data-subject="math" aria-pressed="false">🔢 Math</button>
+          <button type="button" class="subject-btn subject-english" data-subject="english" aria-pressed="false">📚 English</button>
+        </div>
+
+        <label for="student-grade">Grade level</label>
+        <input id="student-grade" type="text" placeholder="e.g., 2nd grade">
+
+        <label for="student-notes">Notes</label>
+        <textarea id="student-notes" rows="2" placeholder="Anything helpful to remember"></textarea>
+
+        <div id="add-student-error" class="form-error" role="alert" hidden></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Student</button>
+          <button type="button" id="cancel-add-student" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="student-list" class="card-grid" aria-live="polite"></div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

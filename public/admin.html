@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · GiGi's New Orleans Student Progress System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="admin">
+  <header class="app-header">
+    <a class="app-brand" href="/">🌟 GiGi's New Orleans Student Progress System</a>
+    <div class="header-user">
+      <span id="teacher-name" class="teacher-name"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-small">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title-row">
+      <h1>Admin</h1>
+      <a href="/" class="btn btn-ghost btn-small">My Students view</a>
+    </div>
+
+    <div id="admin-banner" class="banner" hidden></div>
+
+    <section class="panel">
+      <h2>At a Glance</h2>
+      <div id="stat-tiles" class="stat-tiles"></div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Average mastery by tutor</h3>
+          <div id="chart-mastery" class="chart-body"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Lessons completed by tutor</h3>
+          <div id="chart-lessons" class="chart-body"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Sessions per week <span class="chart-sub">last 8 weeks</span></h3>
+          <div id="chart-sessions" class="chart-body"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Concept mastery health <span class="chart-sub">all students</span></h3>
+          <div id="chart-distribution" class="chart-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title-row">
+        <h2>Volunteers &amp; Admins</h2>
+        <button id="show-add-user" class="btn btn-primary btn-small">+ Add Teacher</button>
+      </div>
+
+      <form id="add-user-form" class="inner-panel tinted" hidden>
+        <h3>Add a teacher</h3>
+        <p class="muted">They'll log in with this username and password from any device on the WiFi. Tick the box below only if they should also manage other users.</p>
+        <label for="new-display-name">Display name <span class="req">*</span></label>
+        <input id="new-display-name" type="text" required placeholder="e.g., Jamie Rivera">
+
+        <label for="new-username">Username <span class="req">*</span></label>
+        <input id="new-username" type="text" required placeholder="e.g., jamie" autocomplete="off">
+
+        <label for="new-password">Temporary password <span class="req">*</span> <span class="muted">(at least 6 characters — share it with them privately)</span></label>
+        <input id="new-password" type="text" required placeholder="e.g., welcome42" autocomplete="off">
+
+        <label class="concept-check admin-role-check">
+          <input id="new-is-admin" type="checkbox"> <span>Make this user an administrator</span>
+        </label>
+
+        <div id="add-user-error" class="form-error" role="alert" hidden></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Create Teacher</button>
+          <button type="button" id="cancel-add-user" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+
+      <div class="table-scroll">
+        <table class="mastery-table" id="users-table">
+          <thead>
+            <tr><th>Name</th><th>Username</th><th>Role</th><th>Students</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>All Students — Progression</h2>
+      <p class="muted">Every student across every teacher. Students whose teacher has been deactivated are flagged for transfer.</p>
+      <div class="table-scroll">
+        <table class="mastery-table" id="all-students-table">
+          <thead>
+            <tr><th>Student</th><th>Subject</th><th>Teacher</th><th>Lessons</th><th>Avg mastery</th><th>Last session</th><th>Transfer to</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="admin-students-empty" class="empty-note" hidden>No students yet — teachers can add them from their dashboard, and they'll show up here. 🌱</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

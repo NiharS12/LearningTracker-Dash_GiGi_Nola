@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in · GiGi's New Orleans Student Progress System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="login" class="login-body">
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo" aria-hidden="true">🌟</div>
+      <h1>GiGi's New Orleans Student Progress System</h1>
+      <p class="login-tagline">Celebrate every step. Track every win.</p>
+      <form id="login-form" autocomplete="on">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus placeholder="teacher1">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+        <div id="login-error" class="form-error" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Let's go! 🎉</button>
+      </form>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

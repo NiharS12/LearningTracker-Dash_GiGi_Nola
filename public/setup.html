@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome · GiGi's New Orleans Student Progress System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="setup" class="login-body">
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo" aria-hidden="true">🎉</div>
+      <h1>Welcome!</h1>
+      <p class="login-tagline">Let's set up GiGi's New Orleans Student Progress System. First, create the admin account — you'll use it to add your volunteers.</p>
+
+      <ol class="setup-steps">
+        <li class="current">Create your admin account</li>
+        <li>Add volunteer teachers</li>
+        <li>Volunteers add students &amp; score sessions</li>
+      </ol>
+
+      <form id="setup-form" autocomplete="off">
+        <label for="setup-name">Your name <span class="req">*</span></label>
+        <input id="setup-name" type="text" required autofocus placeholder="e.g., Alex Dupre">
+
+        <label for="setup-username">Username <span class="req">*</span></label>
+        <input id="setup-username" type="text" required placeholder="e.g., alex" autocomplete="username">
+
+        <label for="setup-password">Password <span class="req">*</span> <span class="muted">(at least 6 characters)</span></label>
+        <input id="setup-password" type="password" required autocomplete="new-password">
+
+        <label for="setup-confirm">Confirm password <span class="req">*</span></label>
+        <input id="setup-confirm" type="password" required autocomplete="new-password">
+
+        <div id="setup-error" class="form-error" role="alert" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block">Create my account 🌟</button>
+      </form>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

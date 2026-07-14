@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# the live database (contains real student data — never commit it)
+tracker.db
+tracker.db-wal
+tracker.db-shm
+backups/
+
+# OS / editor noise
+.DS_Store
+*.log
+nohup.out

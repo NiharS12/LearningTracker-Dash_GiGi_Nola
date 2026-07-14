@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student · GiGi's New Orleans Student Progress System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="student">
+  <header class="app-header">
+    <a class="app-brand" href="/">🌟 GiGi's New Orleans Student Progress System</a>
+    <div class="header-user">
+      <span id="teacher-name" class="teacher-name"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-small">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="/" class="back-link">← All students</a>
+
+    <div id="student-header" class="student-header"></div>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>Lesson Plan</h2>
+          <button id="show-add-lesson" class="btn btn-secondary btn-small">+ Add Lesson</button>
+        </div>
+
+        <form id="add-lesson-form" class="tinted inner-panel" hidden>
+          <label for="lesson-title">Title <span class="req">*</span></label>
+          <input id="lesson-title" type="text" required placeholder="e.g., Intro to Fractions">
+
+          <label for="lesson-desc">Description</label>
+          <textarea id="lesson-desc" rows="2" placeholder="What will you cover?"></textarea>
+
+          <label>Concepts <span class="req">*</span></label>
+          <div id="concept-picker" class="concept-picker"></div>
+          <div class="new-concept-row">
+            <input id="new-concept-name" type="text" placeholder="Add a new concept…">
+            <button type="button" id="add-concept-btn" class="btn btn-ghost btn-small">+ Add</button>
+          </div>
+
+          <div id="add-lesson-error" class="form-error" role="alert" hidden></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Lesson</button>
+            <button type="button" id="cancel-add-lesson" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+
+        <ol id="lesson-list" class="stepper" aria-live="polite"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>Progress</h2>
+        <div id="progress-summary" class="progress-summary"></div>
+        <div class="table-scroll">
+          <table class="mastery-table" id="mastery-table">
+            <thead>
+              <tr><th>Concept</th><th>Mastery</th><th>Last reviewed</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="mastery-empty" class="empty-note" hidden>No sessions scored yet — mastery will appear after the first review. 🌱</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Session History</h2>
+      <p class="muted">Every scored session, newest first — including the comments you left on each concept.</p>
+      <div id="session-history"></div>
+      <p id="history-empty" class="empty-note" hidden>No sessions yet — history builds up as you score reviews. 🌱</p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

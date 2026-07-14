@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Review · GiGi's New Orleans Student Progress System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="review">
+  <header class="app-header">
+    <a class="app-brand" href="/">🌟 GiGi's New Orleans Student Progress System</a>
+    <div class="header-user">
+      <span id="teacher-name" class="teacher-name"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-small">Log out</button>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <a href="/" id="back-to-student" class="back-link">← Back</a>
+
+    <div id="review-header"></div>
+
+    <form id="review-form" class="panel" hidden>
+      <p class="score-hint">How did each concept go? <strong>1 = struggling</strong> … <strong>5 = mastered</strong></p>
+      <div id="score-rows"></div>
+
+      <label for="session-notes">Session notes</label>
+      <textarea id="session-notes" rows="3" placeholder="What happened this session?"></textarea>
+
+      <div id="review-error" class="form-error" role="alert" hidden></div>
+      <button type="submit" id="submit-review" class="btn btn-primary btn-block" disabled>Submit Review</button>
+    </form>
+
+    <div id="review-result" hidden></div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

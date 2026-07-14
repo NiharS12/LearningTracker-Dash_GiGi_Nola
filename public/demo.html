@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo · GiGi's New Orleans Student Progress System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="demo">
+  <header class="app-header">
+    <a class="app-brand" href="/demo.html">🌟 GiGi's New Orleans Student Progress System</a>
+    <div class="header-user">
+      <span class="teacher-name">Demo Mode</span>
+      <a href="/" class="btn btn-ghost btn-small">Go to the real app</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner banner-amber demo-banner">
+      🎪 <strong>Interactive demo with sample data.</strong> Add students, build lessons, and score sessions —
+      the dashboard below reacts live. Nothing here touches your real tracker; refresh or
+      <button id="demo-reset" class="btn btn-ghost btn-small">Reset demo</button> to start over.
+    </div>
+
+    <h1>Admin Dashboard</h1>
+    <p class="muted">Recomputed live from the demo data every time you make a change below.</p>
+
+    <section class="panel">
+      <h2>At a Glance</h2>
+      <div id="stat-tiles" class="stat-tiles"></div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Average mastery by tutor</h3>
+          <div id="chart-mastery" class="chart-body"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Lessons completed by tutor</h3>
+          <div id="chart-lessons" class="chart-body"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Sessions per week <span class="chart-sub">last 8 weeks</span></h3>
+          <div id="chart-sessions" class="chart-body"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Concept mastery health <span class="chart-sub">all students</span></h3>
+          <div id="chart-distribution" class="chart-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>All Students — Progression</h2>
+      <p class="muted">Students whose tutor stopped volunteering are flagged until an admin transfers them.
+        Click <strong>Open</strong> to work with a student below.</p>
+      <div class="table-scroll">
+        <table class="mastery-table" id="demo-students-table">
+          <thead>
+            <tr><th>Student</th><th>Subject</th><th>Tutor</th><th>Lessons</th><th>Avg mastery</th><th>Last session</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <h1>Try the Tutor Workflow</h1>
+    <p class="muted">Do exactly what a volunteer does: add a student, plan lessons, then score a session —
+      and watch the plan adapt and the dashboard update.</p>
+
+    <section class="panel tinted">
+      <h2>1 · Add a Student</h2>
+      <form id="ws-add-form">
+        <label for="ws-name">Name <span class="req">*</span></label>
+        <input id="ws-name" type="text" required placeholder="e.g., Jordan Lee">
+
+        <label>Subject <span class="req">*</span></label>
+        <div class="subject-toggle" role="radiogroup" aria-label="Subject">
+          <button type="button" class="subject-btn subject-math" data-subject="math" aria-pressed="false">🔢 Math</button>
+          <button type="button" class="subject-btn subject-english" data-subject="english" aria-pressed="false">📚 English</button>
+        </div>
+
+        <label for="ws-tutor">Tutor</label>
+        <select id="ws-tutor"></select>
+
+        <div id="ws-add-error" class="form-error" role="alert" hidden></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="ws-student" class="panel" hidden>
+      <div id="ws-header"></div>
+      <div id="ws-banner" class="banner" hidden></div>
+
+      <div class="two-col">
+        <div>
+          <div class="panel-title-row">
+            <h2>2 · Lesson Plan</h2>
+            <button id="ws-show-add-lesson" class="btn btn-secondary btn-small">+ Add Lesson</button>
+          </div>
+
+          <form id="ws-add-lesson" class="inner-panel tinted" hidden>
+            <label for="ws-lesson-title">Title <span class="req">*</span></label>
+            <input id="ws-lesson-title" type="text" placeholder="e.g., Intro to Fractions">
+            <label>Concepts <span class="req">*</span></label>
+            <div id="ws-concepts" class="concept-picker"></div>
+            <div class="new-concept-row">
+              <input id="ws-new-concept" type="text" placeholder="Add a new concept…">
+              <button type="button" id="ws-add-concept" class="btn btn-ghost btn-small">+ Add</button>
+            </div>
+            <div id="ws-lesson-error" class="form-error" role="alert" hidden></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Lesson</button>
+            </div>
+          </form>
+
+          <ol id="ws-stepper" class="stepper"></ol>
+
+          <div id="ws-review" class="inner-panel tinted" hidden>
+            <h2>3 · Score the Session</h2>
+            <p class="score-hint"><strong>1 = struggling</strong> … <strong>5 = mastered</strong> — add a comment to any concept to review later.</p>
+            <div id="ws-score-rows"></div>
+            <label for="ws-notes">Session notes</label>
+            <textarea id="ws-notes" rows="2" placeholder="What happened this session?"></textarea>
+            <button id="ws-submit-review" class="btn btn-primary btn-block" disabled>Submit Review</button>
+          </div>
+        </div>
+
+        <div>
+          <h2>Progress</h2>
+          <div id="ws-progress" class="progress-summary"></div>
+          <div class="table-scroll">
+            <table class="mastery-table" id="ws-mastery">
+              <thead><tr><th>Concept</th><th>Mastery</th><th>Last reviewed</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p id="ws-mastery-empty" class="empty-note" hidden>No sessions scored yet. 🌱</p>
+
+          <h2 style="margin-top:1.25rem">Session History</h2>
+          <div id="ws-history"></div>
+          <p id="ws-history-empty" class="empty-note" hidden>No sessions yet — score one! 🌱</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
